@@ -1,0 +1,24 @@
+body {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+#calculator {
+    background-color: aqua;
+    height: 250px;
+    width: 200px;
+    display: flex;
+    flex-flow: column nowrap;
+    /* overflow: hidden; */
+}
+#display {
+    background-color: brown;
+    height: 40px;
+    width: 100%;
+}
+#keys {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+}
