@@ -1,6 +1,11 @@
 let num1;
 let operand;
 let num2;
+let buttons = document.querySelector('#keys');
+let button = buttons.querySelectorAll('button');
+let display = document.querySelector("#display");
+let operation = [];
+let current = "";
 
 function add(num1, num2) {
     console.log(num1 + num2);
@@ -24,35 +29,66 @@ function operate(num1, operand, num2) {
         multiply(num1, num2);
     }else {
         divide(num1, num2);
-    }
-    
+    }    
+}
+function calculate () {
+    operation.push(Number(current));
+
+    let result = operate (
+        operation[0],
+        operation[1],
+        operation[2]
+    );
+
+    display.textContent = result;
+
+    operation = [];
+    current = String(result);
+}
+function updateDisplay (number) {
+    current += number;
+    display.textContent += current;
+}
+function selectOperator (operator) {
+    operation.push(Number(current));
+    operation.push(operator);
+    current = "";
 }
 
-let buttons = document.querySelector('#keys');
-let button = buttons.querySelectorAll('button');
-let display = document.querySelector("#display");
-let operation = [];
 
 // Add Event Listener on Each Button and Update Display
 button.forEach((button) => {
     button.addEventListener("click", () => {
-        num1 = button.textContent;
-        operation.push(button.textContent);
+        if(button.textContent === "+"){
+            selectOperator("+");
+        }else if(button.textContent === "-"){
+            selectOperator("-");
+        }else if(button.textContent === "*"){
+            selectOperator("*");
+        }else{
+            // button.textContent === "/";
+            selectOperator("/");
+        }
+        updateDisplay(button.textContent);
+        console.log(current);
         console.log(operation);
-        display.textContent += button.textContent;
     });
+
 });
 
 // Give Functionality to the Clear Button
 let clear = document.querySelector('#clear');
-clear.addEventListener("click", () => 
-    display.textContent = ""
-);
+clear.addEventListener("click", () => {
+    display.textContent = "";
+    // updateDisplay("");
+    current = "";
+    operation = [];
+});
 
 
 let equals = document.querySelector('#equals');
 equals.addEventListener('click', () => {
-    operate();
+    calculate();
 });
 
 // buttons.addEventListener("click", (event) => {
